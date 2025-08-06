@@ -1,0 +1,109 @@
+#####################################################################
+#                   5G MBS UE Configuration File
+#                   3GPP Release 17 Implementation
+#####################################################################
+
+#####################################################################
+# RF configuration
+#
+# dl_earfcn: Downlink ARFCN
+# freq_offset: Optional frequency offset in Hz
+# tx_gain: Transmit gain in dB
+# rx_gain: Receive gain in dB  
+# device_name: Device driver name (auto, uhd, lime, soapy)
+# device_args: Device-specific arguments
+# nof_antennas: Number of antennas
+#####################################################################
+[rf]
+dl_earfcn = 632000      # n78 band center (3.5 GHz)
+freq_offset = 0
+tx_gain = 70
+rx_gain = 40
+device_name = auto
+device_args = 
+nof_antennas = 1
+
+#####################################################################
+# NR configuration
+#
+# band: NR frequency band
+# srate: Sample rate in Hz
+#####################################################################
+[nr]
+band = 78              # 3.3-3.8 GHz band
+srate = 30.72e6        # 30.72 MHz sample rate
+
+#####################################################################
+# MBS configuration  
+#
+# service_id: MBS Service ID to receive
+# session_id: MBS Session ID 
+# multicast_ip: Multicast IP address for data output
+# multicast_port: Multicast port for data output
+#####################################################################
+[mbs]
+service_id = 12345
+session_id = 1
+multicast_ip = 239.1.1.1
+multicast_port = 4321
+
+#####################################################################
+# PHY configuration
+#
+# nof_phy_threads: Number of PHY threads
+# equalizer_mode: SIMO equalizer mode (mmse, zf)
+# snr_ema_coeff: SNR exponential moving average coefficient
+#####################################################################
+[phy]
+nof_phy_threads = 1
+equalizer_mode = mmse
+snr_ema_coeff = 0.1
+
+#####################################################################
+# Logging configuration
+#
+# level: Log level (debug, info, warning, error, none)
+# filename: Log file name
+#####################################################################
+[log]
+level = info
+filename = /tmp/ue_mbs.log
+
+#####################################################################
+# PCAP configuration
+#
+# enable: Enable PCAP capture
+# filename: PCAP file name  
+#####################################################################
+[pcap]
+enable = false
+filename = /tmp/ue_mbs.pcap
+
+#####################################################################
+# Expert configuration
+#
+# These parameters should not be modified unless you know what
+# you are doing
+#####################################################################
+[expert]
+# Metrics period in seconds
+metrics_period_secs = 1
+
+# Enable/disable console traces
+enable_console_traces = true
+
+# MCS table type (0=64QAM, 1=256QAM)
+mcs_table = 0
+
+# PHY configuration
+phy_enable_64qam = true
+phy_enable_256qam = false
+
+# MAC configuration  
+mac_enable_bsr_procedure = false
+mac_enable_phr_procedure = false
+
+# RRC configuration
+rrc_inactivity_timer = 60
+rrc_meas_gap_period = 40
+rrc_meas_gap_offset = 0
